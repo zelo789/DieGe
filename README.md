@@ -6,11 +6,11 @@
 
 A lightweight, portable Windows desktop organizer built with C++17 and Win32.
 
-[![Windows build](https://github.com/zelo789/ZHUOMIANZHENGLI/actions/workflows/windows.yml/badge.svg)](https://github.com/zelo789/ZHUOMIANZHENGLI/actions/workflows/windows.yml)
-[![Release](https://img.shields.io/github/v/release/zelo789/ZHUOMIANZHENGLI?color=3561cb)](https://github.com/zelo789/ZHUOMIANZHENGLI/releases/latest)
+[![Windows build](https://github.com/zelo789/DieGe/actions/workflows/windows.yml/badge.svg)](https://github.com/zelo789/DieGe/actions/workflows/windows.yml)
+[![Release](https://img.shields.io/github/v/release/zelo789/DieGe?color=3561cb)](https://github.com/zelo789/DieGe/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-17836a)](LICENSE)
 
-[**下载 Windows x64 单文件**](https://github.com/zelo789/ZHUOMIANZHENGLI/releases/latest/download/DieGe.exe) · [发布说明与校验值](https://github.com/zelo789/ZHUOMIANZHENGLI/releases/latest) · [编译和测试](docs/BUILD.md)
+[**下载 Windows x64 单文件**](https://github.com/zelo789/DieGe/releases/latest/download/DieGe.exe) · [发布说明与校验值](https://github.com/zelo789/DieGe/releases/latest) · [编译和测试](docs/BUILD.md)
 
 <img src="docs/demo.png" width="720" alt="五个桌面分区，左列为游戏、AGENT、文件，右列为文件夹与应用">
 
@@ -52,7 +52,7 @@ A lightweight, portable Windows desktop organizer built with C++17 and Win32.
 
 ## 开发与反馈
 
-[构建说明](docs/BUILD.md) · [更新记录](CHANGELOG.md) · [提交问题](https://github.com/zelo789/ZHUOMIANZHENGLI/issues/new/choose)
+[构建说明](docs/BUILD.md) · [更新记录](CHANGELOG.md) · [提交问题](https://github.com/zelo789/DieGe/issues/new/choose)
 
 反馈时请用虚构文件名描述复现步骤。请勿上传真实桌面截图、配置、缓存或含个人路径的日志。
 
