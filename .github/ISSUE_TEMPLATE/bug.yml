@@ -1,0 +1,26 @@
+name: 问题反馈
+description: 提交能用虚构样例复现的问题
+body:
+  - type: markdown
+    attributes:
+      value: 这里的内容公开可见。请省略用户名、完整路径、真实文件名、桌面截图、布局文件和图标缓存。
+  - type: input
+    id: environment
+    attributes:
+      label: 叠格版本、Windows 版本和显示缩放
+      placeholder: 例如 2.0.1，Windows 11，125%
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 请用示例文件名描述操作。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期结果和实际表现
+    validations:
+      required: true

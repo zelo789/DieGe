@@ -1,0 +1,38 @@
+name: Windows
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test (Windows x64)
+    runs-on: windows-2025
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned compiler
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'diege-zig'
+          python -m pip install --disable-pip-version-check --no-deps --only-binary=:all: --require-hashes --target $dir -r tools/zig-win64.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Zig installation failed' }
+          $zig = Join-Path $dir 'ziglang/zig.exe'
+          if ((& $zig version) -ne '0.13.0') { throw 'Unexpected compiler version' }
+          "DIEGE_ZIG=$zig" >> $env:GITHUB_ENV
+      - name: Build portable executable
+        run: |
+          ./src/build.ps1 -Zig $env:DIEGE_ZIG
+          Get-Item ./DieGe.exe | Format-Table Name, Length
+          Get-FileHash ./DieGe.exe -Algorithm SHA256
+      - name: Test classification, layout and desktop interaction
+        run: ./tools/test.ps1 -Zig $env:DIEGE_ZIG
